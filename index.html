@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime Otaku Level Checker 2025</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #0d0d1a;
+      --bg-card:      #13132a;
+      --bg-card-2:    #1a1a35;
+      --purple:       #9d4edd;
+      --purple-light: #c77dff;
+      --purple-glow:  rgba(157,78,221,.35);
+      --yellow:       #ffe94e;
+      --yellow-dim:   #c9b82e;
+      --yellow-glow:  rgba(255,233,78,.3);
+      --teal:         #00f5d4;
+      --white:        #e8e8f0;
+      --dim:          #6b6b9a;
+      --border:       rgba(157,78,221,.25);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(157,78,221,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157,78,221,.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 300px; height: 300px; background: rgba(157,78,221,.18); top: -80px; right: -60px; }
+    .orb-2 { width: 200px; height: 200px; background: rgba(255,233,78,.10); bottom: 10%; left: -60px; animation-delay: -6s; }
+    @keyframes drift { from { transform: translate(0,0); } to { transform: translate(20px, 30px); } }
+
+    .page-wrap {
+      position: relative; z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 14px 40px;
+    }
+
+    .ad-slot {
+      width: 100%;
+      min-height: 80px;
+      background: rgba(255,255,255,.03);
+      border: 1px dashed rgba(157,78,221,.2);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--dim);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .ad-top    { margin: 14px 0 0; }
+    .ad-bottom { margin: 24px 0 0; }
+
+    header {
+      text-align: center;
+      padding: 32px 0 24px;
+    }
+    .header-eyebrow {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(20px, 6vw, 34px);
+      line-height: 1.15;
+      background: linear-gradient(135deg, var(--yellow) 0%, var(--purple-light) 60%, var(--teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+    .header-sub {
+      margin-top: 10px;
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: var(--dim);
+      font-weight: 500;
+    }
+
+    .power-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 20px 22px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .power-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--purple), var(--yellow), transparent);
+    }
+    .power-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .power-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--dim);
+      text-transform: uppercase;
+    }
+    .power-count {
+      font-family: 'Orbitron', monospace;
+      font-weight: 700;
+      font-size: clamp(18px, 5vw, 26px);
+      color: var(--yellow);
+      text-shadow: 0 0 12px var(--yellow-glow);
+    }
+    .power-count span { font-size: .55em; color: var(--dim); }
+
+    .bar-track {
+      height: 18px;
+      background: rgba(255,255,255,.06);
+      border-radius: 100px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(157,78,221,.2);
+    }
+    .bar-track::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          transparent 0%,
+          transparent calc(100%/15 - 1px),
+          rgba(0,0,0,.4) calc(100%/15 - 1px),
+          rgba(0,0,0,.4) calc(100%/15)
+        );
+      z-index: 2; pointer-events: none;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--purple) 0%, var(--purple-light) 50%, var(--yellow) 100%);
+      transition: width .5s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+      box-shadow: 0 0 12px var(--purple-glow);
+    }
+    .bar-fill::after {
+      content: '';
+      position: absolute; top: 0; left: -60%; width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.25), transparent);
+      animation: shimmer 2.2s ease-in-out infinite;
+    }
+    @keyframes shimmer { 0%{left:-60%} 100%{left:120%} }
+
+    .bar-segments {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 6px;
+      padding: 0 2px;
+    }
+    .bar-seg-label { font-size: 9px; color: var(--dim); letter-spacing: .5px; }
+
+    .list-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .list-header-text {
+      font-family: 'Orbitron', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--purple-light);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .list-header-line { flex: 1; height: 1px; background: var(--border); }
+
+    .anime-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .anime-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: border-color .2s, background .2s, transform .15s, box-shadow .2s;
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .anime-card:hover {
+      border-color: var(--purple-light);
+      background: var(--bg-card-2);
+      transform: translateX(3px);
+    }
+    .anime-card.checked {
+      border-color: var(--yellow);
+      border-left-color: var(--yellow);
+      background: rgba(255,233,78,.05);
+      box-shadow: 0 0 18px rgba(255,233,78,.1), inset 0 0 20px rgba(255,233,78,.04);
+    }
+
+    .check-box {
+      width: 22px; height: 22px;
+      min-width: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--purple);
+      background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, border-color .2s, box-shadow .2s;
+    }
+    .anime-card.checked .check-box {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      box-shadow: 0 0 10px var(--yellow-glow);
+    }
+    .check-box svg {
+      width: 13px; height: 13px;
+      stroke: #0d0d1a;
+      stroke-width: 3;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transform: scale(.5);
+      transition: opacity .15s, transform .2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .anime-card.checked .check-box svg { opacity: 1; transform: scale(1); }
+
+    .card-info { flex: 1; min-width: 0; }
+    .card-title {
+      font-weight: 700;
+      font-size: clamp(13px, 3.8vw, 15px);
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: color .2s;
+    }
+    .anime-card.checked .card-title { color: var(--yellow); }
+    .card-meta { display: flex; align-items: center; gap: 6px; margin-top: 3px; }
+    .card-genre {
+      font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+      padding: 2px 7px; border-radius: 20px; font-weight: 600;
+    }
+    .card-year { font-size: 11px; color: var(--dim); }
+
+    .g-action   { background: rgba(255,68,68,.15);   color: #ff8888; border: 1px solid rgba(255,68,68,.3); }
+    .g-adventure{ background: rgba(255,140,0,.15);   color: #ffaa55; border: 1px solid rgba(255,140,0,.3); }
+    .g-thriller { background: rgba(255,165,0,.15);   color: #ffb347; border: 1px solid rgba(255,165,0,.3); }
+    .g-scifi    { background: rgba(0,245,212,.12);   color: var(--teal); border: 1px solid rgba(0,245,212,.25); }
+    .g-fantasy  { background: rgba(157,78,221,.15);  color: var(--purple-light); border: 1px solid rgba(157,78,221,.3); }
+    .g-drama    { background: rgba(255,233,78,.12);  color: var(--yellow); border: 1px solid rgba(255,233,78,.25); }
+    .g-mecha    { background: rgba(100,200,255,.12); color: #80d4ff; border: 1px solid rgba(100,200,255,.25); }
+
+    .card-icon { font-size: 22px; line-height: 1; min-width: 30px; text-align: center; }
+
+    .rank-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .4s, box-shadow .4s;
+    }
+    .rank-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--yellow), var(--teal));
+    }
+    .rank-card.rank-glow {
+      border-color: rgba(255,233,78,.4);
+      box-shadow: 0 0 40px rgba(255,233,78,.15), 0 0 80px rgba(157,78,221,.1);
+    }
+    .rank-eyebrow {
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--dim); margin-bottom: 10px;
+    }
+    .rank-icon {
+      font-size: clamp(44px, 12vw, 64px);
+      line-height: 1; margin-bottom: 10px; display: block;
+      filter: drop-shadow(0 0 12px rgba(255,233,78,.4));
+      animation: iconFloat 3s ease-in-out infinite;
+    }
+    @keyframes iconFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .rank-title {
+      font-family: 'Orbitron', monospace;
+      font-weight: 900;
+      font-size: clamp(16px, 5vw, 26px);
+      color: var(--yellow);
+      text-shadow: 0 0 20px var(--yellow-glow);
+      margin-bottom: 10px;
+    }
+    .rank-desc {
+      font-size: clamp(13px, 3.5vw, 15px);
+      color: #9999bb; line-height: 1.6;
+      max-width: 400px; margin: 0 auto 16px;
+    }
+    .rank-badge {
+      display: inline-block;
+      padding: 6px 18px; border-radius: 100px;
+      font-family: 'Orbitron', monospace;
+      font-size: 10px; letter-spacing: 2px; font-weight: 700;
+      background: rgba(157,78,221,.2);
+      border: 1px solid var(--purple);
+      color: var(--purple-light);
+      transition: background .4s, border-color .4s, color .4s;
+    }
+    .rank-card.rank-glow .rank-badge {
+      background: rgba(255,233,78,.15);
+      border-color: var(--yellow); color: var(--yellow);
+    }
+
+    footer {
+      text-align: center; margin-top: 20px;
+      font-size: 11px; color: var(--dim); letter-spacing: 1px;
+    }
+
+    .particle {
+      position: fixed; width: 6px; height: 6px;
+      border-radius: 50%; pointer-events: none; z-index: 999;
+      animation: particle-fly .6s ease forwards;
+    }
+    @keyframes particle-fly {
+      0%   { transform: translate(0,0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar-fill, .rank-icon, .orb { animation: none !important; }
+      .bar-fill::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- AdSense Code Place -->
+
+<div class="page-wrap">
+
+  <div class="ad-slot ad-top">[ Advertisement ]</div>
+
+  <header>
+    <div class="header-eyebrow">✦ Otaku Power Calibration System ✦</div>
+    <h1>ANIME OTAKU<br>LEVEL CHECKER</h1>
+    <p class="header-sub">Check every anime you've watched. Your power level awaits.</p>
+  </header>
+
+  <div class="power-section">
+    <div class="power-top">
+      <div class="power-label">⚡ Power Level</div>
+      <div class="power-count" id="count-display">0 <span>/ 15 watched</span></div>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" id="power-bar"></div>
+    </div>
+    <div class="bar-segments">
+      <span class="bar-seg-label">Casual</span>
+      <span class="bar-seg-label">Enjoyer</span>
+      <span class="bar-seg-label">Hardcore</span>
+      <span class="bar-seg-label">Legend</span>
+    </div>
+  </div>
+
+  <div class="list-header">
+    <span class="list-header-text">Watchlist · 15 Titles</span>
+    <div class="list-header-line"></div>
+  </div>
+
+  <div class="anime-grid" id="anime-grid"></div>
+
+  <div class="rank-card" id="rank-card">
+    <div class="rank-eyebrow">YOUR OTAKU RANK</div>
+    <span class="rank-icon" id="rank-icon">😶</span>
+    <div class="rank-title" id="rank-title">Not Started Yet</div>
+    <p class="rank-desc" id="rank-desc">Tick the anime you've watched above to reveal your true otaku power level.</p>
+    <div class="rank-badge" id="rank-badge">AWAITING CALIBRATION</div>
+  </div>
+
+  <div class="ad-slot ad-bottom">[ Advertisement ]</div>
+
+  <footer>© 2025 Anime Otaku Level Checker · For fans, by fans</footer>
+
+</div>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<script>
+  const ANIME = [
+    { title: "Naruto / Shippuden",              year: "2002", genre: "Action",    gClass: "g-action",    icon: "🍥" },
+    { title: "One Piece",                        year: "1999", genre: "Adventure", gClass: "g-adventure", icon: "🏴‍☠️" },
+    { title: "Attack on Titan",                  year: "2013", genre: "Thriller",  gClass: "g-thriller",  icon: "⚔️" },
+    { title: "Demon Slayer",                     year: "2019", genre: "Action",    gClass: "g-action",    icon: "🌊" },
+    { title: "Jujutsu Kaisen",                   year: "2020", genre: "Fantasy",   gClass: "g-fantasy",   icon: "👁️" },
+    { title: "Death Note",                       year: "2006", genre: "Thriller",  gClass: "g-thriller",  icon: "📓" },
+    { title: "Neon Genesis Evangelion",          year: "1995", genre: "Mecha",     gClass: "g-mecha",     icon: "🤖" },
+    { title: "Spirited Away",                    year: "2001", genre: "Fantasy",   gClass: "g-fantasy",   icon: "🐉" },
+    { title: "Dragon Ball Z",                    year: "1989", genre: "Action",    gClass: "g-action",    icon: "🔥" },
+    { title: "Cyberpunk: Edgerunners",           year: "2022", genre: "Sci-Fi",    gClass: "g-scifi",     icon: "🌆" },
+    { title: "Fullmetal Alchemist: Brotherhood", year: "2009", genre: "Fantasy",   gClass: "g-fantasy",   icon: "⚗️" },
+    { title: "Sword Art Online",                 year: "2012", genre: "Sci-Fi",    gClass: "g-scifi",     icon: "🗡️" },
+    { title: "Hunter x Hunter",                  year: "2011", genre: "Action",    gClass: "g-action",    icon: "🎯" },
+    { title: "Bleach",                           year: "2004", genre: "Action",    gClass: "g-action",    icon: "🌙" },
+    { title: "Your Name (Kimi no Na wa)",        year: "2016", genre: "Drama",     gClass: "g-drama",     icon: "🌠" },
+  ];
+
+  const RANKS = [
+    { min:0,  max:0,  icon:"😶", title:"Not Started Yet",
+      desc:"Tick the anime you've watched above to reveal your true otaku power level.",
+      badge:"AWAITING CALIBRATION", glow:false },
+    { min:1,  max:3,  icon:"🌱", title:"Casual Fan",
+      desc:"You've dipped your toes into anime. A vast world of epic arcs and unforgettable characters still awaits you.",
+      badge:"CASUAL FAN", glow:false },
+    { min:4,  max:8,  icon:"⚡", title:"Anime Enjoyer",
+      desc:"You know the classics and you've felt the hype. Your watch history is solid — but the real gauntlet has barely begun.",
+      badge:"ANIME ENJOYER", glow:false },
+    { min:9,  max:13, icon:"🔥", title:"Hardcore Otaku",
+      desc:"Your power level is off the charts. You've binged, suffered, and cried through anime's greatest arcs. The community respects you.",
+      badge:"HARDCORE OTAKU", glow:true },
+    { min:14, max:15, icon:"👑", title:"Legendary Weeb Master",
+      desc:"You have ascended. You ARE the anime. Friends come to you for recommendations. You've watched it all and lived to tell the tale.",
+      badge:"LEGENDARY WEEB MASTER", glow:true },
+  ];
+
+  const checked = new Array(ANIME.length).fill(false);
+  const grid = document.getElementById('anime-grid');
+
+  ANIME.forEach((a, i) => {
+    const card = document.createElement('div');
+    card.className = 'anime-card';
+    card.innerHTML = `
+      <div class="card-icon">${a.icon}</div>
+      <div class="check-box">
+        <svg viewBox="0 0 12 10"><polyline points="1,5 4,9 11,1"/></svg>
+      </div>
+      <div class="card-info">
+        <div class="card-title">${a.title}</div>
+        <div class="card-meta">
+          <span class="card-genre ${a.gClass}">${a.genre}</span>
+          <span class="card-year">${a.year}</span>
+        </div>
+      </div>`;
+    card.addEventListener('click', () => {
+      checked[i] = !checked[i];
+      card.classList.toggle('checked', checked[i]);
+      if (checked[i]) spawnParticles(card);
+      updateUI();
+    });
+    grid.appendChild(card);
+  });
+
+  function updateUI() {
+    const count = checked.filter(Boolean).length;
+    document.getElementById('power-bar').style.width = (count / ANIME.length * 100) + '%';
+    document.getElementById('count-display').innerHTML =
+      `${count} <span>/ 15 watched</span>`;
+    const rank = RANKS.find(r => count >= r.min && count <= r.max) || RANKS[0];
+    document.getElementById('rank-icon').textContent  = rank.icon;
+    document.getElementById('rank-title').textContent = rank.title;
+    document.getElementById('rank-desc').textContent  = rank.desc;
+    document.getElementById('rank-badge').textContent = rank.badge;
+    document.getElementById('rank-card').classList.toggle('rank-glow', !!rank.glow);
+  }
+
+  function spawnParticles(el) {
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width/2, cy = r.top + r.height/2;
+    const colors = ['#ffe94e','#c77dff','#00f5d4','#ff8888','#ffffff'];
+    for (let k=0; k<8; k++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const angle = (k/8)*Math.PI*2;
+      const dist  = 30 + Math.random()*40;
+      p.style.cssText = `left:${cx}px;top:${cy}px;background:${colors[k%colors.length]};--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px;`;
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 650);
+    }
+  }
+
+  updateUI();
+</script>
+
+</body>
+</html>
+<!-- AdSense Code Place -->
